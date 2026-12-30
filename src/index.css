@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --color-navy-50: #f1f5fb;
+  --color-navy-100: #e2eaf6;
+  --color-navy-600: #163a63;
+  --color-navy-700: #102c4f;
+  --color-navy-800: #0c2340;
+  --color-navy-900: #081829;
+  --color-brand: #f97316;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-[#f7f9fc] font-sans text-slate-700 antialiased dark:bg-navy-900 dark:text-slate-300;
+  }
+  ::selection {
+    @apply bg-orange-500/25 text-slate-900 dark:text-white;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-slate-900 dark:text-white;
+    letter-spacing: -0.025em;
+  }
+  :focus-visible {
+    outline: 2px solid #f97316;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-all duration-300 select-none;
+  }
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-orange-500 px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_-8px_rgba(249,115,22,0.8)] transition-all duration-300 select-none hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-[0_14px_26px_-10px_rgba(249,115,22,0.9)];
+  }
+  .btn-navy {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-navy-800 px-5 py-3 text-sm font-bold text-white transition-all duration-300 select-none hover:-translate-y-0.5 hover:bg-navy-700;
+  }
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-800 transition-all duration-300 select-none hover:-translate-y-0.5 hover:border-orange-300 hover:text-orange-600 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-orange-400/60;
+  }
+  .dark .btn-navy {
+    @apply bg-white text-navy-900 hover:bg-slate-100;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,35,64,0.04)] transition-all duration-300 dark:border-white/10 dark:bg-white/[0.04];
+  }
+  .card-hover {
+    @apply hover:-translate-y-1.5 hover:border-orange-200 hover:shadow-[0_22px_45px_-24px_rgba(15,35,64,0.35)] dark:hover:border-orange-400/40 dark:hover:shadow-[0_22px_45px_-24px_rgba(0,0,0,0.8)];
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 text-sm font-bold text-navy-800 transition-all duration-300 hover:gap-2.5 hover:text-orange-600 dark:text-slate-100 dark:hover:text-orange-400;
+  }
+  .ip {
+    @apply w-full rounded-lg border border-slate-200 bg-slate-50/60 px-4 py-2.5 text-sm text-slate-800 outline-none transition-all placeholder:text-slate-400 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-500/10 dark:border-white/12 dark:bg-white/5 dark:text-white dark:placeholder:text-slate-500 dark:focus:bg-white/[0.07];
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-extrabold tracking-[0.16em] text-orange-600 uppercase dark:text-orange-400;
+  }
+}
+
+@utility bg-grid {
+  background-image: linear-gradient(to right, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@utility bg-navy {
+  background-color: #0c2340;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.animate-floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+.animate-floaty-slow {
+  animation: floaty 8s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+.marquee-wrap:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes shine {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.animate-pop {
+  animation: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out both;
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 300;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.animate-line {
+  stroke-dasharray: 300;
+  animation: drawLine 2.5s ease-out forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-floaty,
+  .animate-floaty-slow,
+  .animate-marquee,
+  .animate-pop {
+    animation: none !important;
+  }
+}
